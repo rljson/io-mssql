@@ -1,5 +1,5 @@
 import { IoTools } from '@rljson/io';
-import { ContentType } from '@rljson/rljson';
+import { ContentType, exampleTableCfg } from '@rljson/rljson';
 
 import sql from 'mssql';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { adminCfg } from '../src/admin-cfg.ts';
 import { DbBasics } from '../src/db-basics.ts';
 import { DbStatements } from '../src/db-statements.ts';
+import { IoMssql } from '../src/io-mssql.ts';
 import { runScript } from '../src/run-script.ts';
 
 async function createMiniTableCfgsTable(schemaName: string): Promise<void> {
@@ -516,5 +517,84 @@ describe('dbBasics', async () => {
       //   });
       // });
     });
+  });
+});
+
+describe('dbBasics.prepareDb', () => {
+  const dbBasics = new DbBasics();
+  const owner = 'test_db_owner';
+  const ownerPassword = 'Password123!';
+  const schemaName = 'appSchema';
+  let dbName: string;
+  let ownerCfg: sql.config;
+
+  // A database that exists already, and a user who owns it but may create
+  // neither databases nor logins
+  beforeEach(async () => {
+    dbName = 'TestDb_' + Math.random().toString(36).substring(2, 10);
+    await dbBasics.createDatabase(adminCfg, dbName);
+    await dbBasics.dropLogin(adminCfg, dbName, owner);
+    await dbBasics.createLogin(adminCfg, dbName, owner, ownerPassword);
+    await runScript(
+      adminCfg,
+      `CREATE USER [${owner}] FOR LOGIN [${owner}];
+       ALTER ROLE db_owner ADD MEMBER [${owner}];`,
+      dbName,
+    );
+    ownerCfg = {
+      ...adminCfg,
+      user: owner,
+      password: ownerPassword,
+      database: dbName,
+    };
+  });
+
+  afterEach(async () => {
+    await dbBasics.dropLogin(adminCfg, dbName, owner);
+    await dbBasics.dropDatabase(adminCfg, dbName);
+  });
+
+  it('prepares the database as its owner, without creating anything else', async () => {
+    const status = await dbBasics.prepareDb(ownerCfg, dbName, schemaName);
+    expect(status).toContain(JSON.stringify({ Status: 'Schema main created' }));
+    expect(status).toContain(
+      JSON.stringify({ Status: `Schema ${schemaName} created` }),
+    );
+    expect(status).toContain(
+      JSON.stringify({
+        Status: 'Procedure GetContentType for main created',
+      }),
+    );
+
+    // The owner could not have created a database or a login
+    const denied = await runScript(
+      ownerCfg,
+      `CREATE DATABASE [${dbName}_other]`,
+      dbName,
+    );
+    expect(denied[0]).toMatch(/permission denied/i);
+
+    // An IoMssql works in the prepared database
+    const io = new IoMssql(ownerCfg, schemaName);
+    await io.init();
+    await io.isReady();
+    const tableCfg = exampleTableCfg({ key: 'preparedTable' });
+    await io.createOrExtendTable({ tableCfg });
+    expect(await io.tableExists('preparedTable')).toBe(true);
+    expect(await io.contentType({ table: 'preparedTable' })).toBe(
+      tableCfg.type,
+    );
+    await io.close();
+  });
+
+  it('changes nothing when run again', async () => {
+    await dbBasics.prepareDb(ownerCfg, dbName, schemaName);
+    const again = await dbBasics.prepareDb(ownerCfg, dbName, schemaName);
+    expect(again).toContain(
+      JSON.stringify({ Status: 'Schema main already exists' }),
+    );
+    expect(again).toContain(
+      JSON.stringify({ Status: `Schema ${schemaName} already exists` }),
+    );
   });
 });

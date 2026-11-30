@@ -525,6 +525,29 @@ export class DbBasics {
     await this.installProcedures(adminConfig, dbName);
   }
 
+  // ...........................................................................
+  /**
+   * Prepares a database that exists already for an IoMssql: creates the
+   * main schema and the given schema when missing and installs the stored
+   * procedures. Creates no database and no login, so a user with the
+   * role db_owner of that database may run it, signed in with a password
+   * or with Microsoft Entra ID. Running it again changes nothing.
+   * @param config - The connection config of that user
+   * @param dbName - The name of the existing database
+   * @param schemaName - The schema the IoMssql works in
+   * @returns The status lines of the scripts
+   */
+  public async prepareDb(
+    config: sql.config,
+    dbName: string,
+    schemaName: string,
+  ): Promise<string[]> {
+    const mainSchema = await this.createSchema(config, dbName, this._mainSchema);
+    const schema = await this.createSchema(config, dbName, schemaName);
+    const procedures = await this.installProcedures(config, dbName);
+    return [...mainSchema, ...schema, ...procedures];
+  }
+
   public async installProcedures(
     adminConfig: sql.config,
     dbName: string,

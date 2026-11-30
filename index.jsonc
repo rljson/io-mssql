@@ -9,13 +9,14 @@
   "name": "@rljson/io-mssql",
 
   // 1-2 sentence summary about this repo.
-  "summary": "Rljson Io implementation on Microsoft SQL Server. Creates databases, schemas and tables from tableCfgs, writes and reads rljson data; CLI/exe to import rljson catalogs.",
+  "summary": "Rljson Io implementation on Microsoft SQL Server. Creates databases, schemas and tables from tableCfgs, writes and reads rljson data, signs in with a password or a Microsoft Entra ID token; CLI/exe to import rljson catalogs.",
 
   // 1-3 bullet points: the problem space.
   "domain": [
     "IoMssql: Io interface on SQL Server (createOrExtendTable, write, readRows, dump)",
     "write: batched INSERTs under the 2100 parameter limit, rows identified by _hash, existing rows skipped",
-    "DbBasics, CatalogTo, CLI: create db/schema, install procedures, import rljson files"
+    "DbBasics, CatalogTo, CLI: create db/schema, install procedures, import rljson files; prepareDb for an existing database as db_owner",
+    "entraCfg: sign-in with Microsoft Entra ID (azure-active-directory-default, managed or workload identity), encrypted"
   ],
 
   // The repos this one depends on and the repos depending on it.
