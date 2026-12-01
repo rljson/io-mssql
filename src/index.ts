@@ -6,4 +6,6 @@
 
 export { adminCfg } from './admin-cfg.ts';
 export { DbBasics } from './db-basics.ts';
+export { entraCfg, exampleEntraCfg } from './entra-cfg.ts';
+export type { EntraCfgOptions } from './entra-cfg.ts';
 export { IoMssql } from './io-mssql.ts';
