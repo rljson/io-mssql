@@ -2,4 +2,4 @@
 // Kept in sync by test/io_mssql_version.spec.ts.
 
 /** The version of the `@rljson/io-mssql` package. */
-export const ioMssqlVersion = '0.0.31';
+export const ioMssqlVersion = '0.1.0';
