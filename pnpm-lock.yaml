@@ -6,6 +6,9 @@ settings:
 
 overrides:
   eslint-plugin-tsdoc>@typescript-eslint/utils: ~8.61.1
+  '@rljson/io': link:./.gg/ts_links/@rljson/io
+  '@rljson/rljson': link:./.gg/ts_links/@rljson/rljson
+  '@rljson/validate': link:./.gg/ts_links/@rljson/validate
 
 importers:
 
@@ -15,8 +18,8 @@ importers:
         specifier: ^0.0.22
         version: 0.0.22
       '@rljson/io':
-        specifier: ^0.0.92
-        version: 0.0.92
+        specifier: link:.gg/ts_links/@rljson/io
+        version: link:.gg/ts_links/@rljson/io
       '@rljson/is-ready':
         specifier: ^0.0.22
         version: 0.0.22
@@ -24,8 +27,8 @@ importers:
         specifier: ^0.0.23
         version: 0.0.23
       '@rljson/rljson':
-        specifier: ^0.0.92
-        version: 0.0.92
+        specifier: link:.gg/ts_links/@rljson/rljson
+        version: link:.gg/ts_links/@rljson/rljson
       mssql:
         specifier: ^12.8.4
         version: 12.8.4
@@ -531,24 +534,12 @@ packages:
     resolution: {integrity: sha512-TP9TPKeE4ksyRy4q7EUOyETLrqH9Vbk7PzT8nCosDV6d8p+17TwPlL2tPqDqchBzSvKy8cRB9az7oZ27L6i9kg==}
     engines: {node: '>=22.14.0'}
 
-  '@rljson/io@0.0.92':
-    resolution: {integrity: sha512-BjCjZXFrHJMOuaiu+My8ForT5u5iuZrfYUmBMOCRlKWQvzzfwkZQ/KnMOd6CkA6XUtpqdIByAdsJ6w25ZXO8jA==}
-    engines: {node: '>=22.14.0'}
-
   '@rljson/is-ready@0.0.22':
     resolution: {integrity: sha512-y8kvC7AZRnj3g1h4ABehhNEVbjxMtjKJZJEPT4/NESF2BtYKpXX5DVRJnbL+YMwSJoXVVklhQMzWDmRqvtcOtA==}
     engines: {node: '>=22.14.0'}
 
   '@rljson/json@0.0.23':
     resolution: {integrity: sha512-ViYo8zx0z/SomjpS2f+xK+tS7HTwZI1HzRarHpXO3spVjpaF+GKCa7HgDXoV/Wc+zsliDzo8wz7S5NFb0yZaow==}
-    engines: {node: '>=22.14.0'}
-
-  '@rljson/rljson@0.0.92':
-    resolution: {integrity: sha512-Blg/40E3jQl4fg8n9V/6rj17+SnyCjdpd/Z2OkDe1qcMxL7HEoHg09q9EoL+WlkGImGFm4gzDsWteMdr790EEQ==}
-    engines: {node: '>=22.14.0'}
-
-  '@rljson/validate@0.0.19':
-    resolution: {integrity: sha512-ZshBnXHoQmzsbJ8i8KzWlAiQyg85RtC8/91mTOAxoWqEJ07CiabYLdLnzp/49yCtafCbIAS0Jm3zwUmRTaz6+w==}
     engines: {node: '>=22.14.0'}
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
@@ -1691,11 +1682,6 @@ packages:
     engines: {node: ^10 || ^12 || ^13.7 || ^14 || >=15.0.1}
     hasBin: true
 
-  nanoid@6.0.2:
-    resolution: {integrity: sha512-hIvVOb9Qr1p/9CNNLOe0OlWvgx/ziTsVwKN/GDSsuArN2K0wDiafP3s0SWmsm7o2BdnyS8Z9Z64NFBUbn6ziBg==}
-    engines: {node: ^22 || ^24 || >=26}
-    hasBin: true
-
   napi-windows-process-start-time@0.1.0:
     resolution: {integrity: sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==}
     engines: {node: '>=20'}
@@ -2654,29 +2640,9 @@ snapshots:
     dependencies:
       '@rljson/json': 0.0.23
 
-  '@rljson/io@0.0.92':
-    dependencies:
-      '@rljson/hash': 0.0.22
-      '@rljson/is-ready': 0.0.22
-      '@rljson/json': 0.0.23
-      '@rljson/rljson': 0.0.92
-      '@rljson/validate': 0.0.19
-
   '@rljson/is-ready@0.0.22': {}
 
   '@rljson/json@0.0.23': {}
-
-  '@rljson/rljson@0.0.92':
-    dependencies:
-      '@rljson/hash': 0.0.22
-      '@rljson/json': 0.0.23
-      nanoid: 6.0.2
-
-  '@rljson/validate@0.0.19':
-    dependencies:
-      '@rljson/hash': 0.0.22
-      '@rljson/json': 0.0.23
-      '@rljson/rljson': 0.0.92
 
   '@rolldown/binding-android-arm-eabi@1.4.0':
     optional: true
@@ -3795,8 +3761,6 @@ snapshots:
       - supports-color
 
   nanoid@3.3.20: {}
-
-  nanoid@6.0.2: {}
 
   napi-windows-process-start-time@0.1.0:
     optional: true
