@@ -44,7 +44,7 @@
     "cross-env": "^10.1.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "eslint-plugin-jsdoc": "^65.8.4",
+    "eslint-plugin-jsdoc": "^65.8.6",
     "eslint-plugin-tsdoc": "^0.5.4",
     "globals": "^17.15.0",
     "jsdoc": "^4.0.5",
@@ -62,7 +62,7 @@
     "@rljson/is-ready": "^0.0.22",
     "@rljson/json": "^0.0.23",
     "@rljson/rljson": "^0.0.92",
-    "mssql": "^12.8.5",
+    "mssql": "^12.8.9",
     "stream-json": "^3.9.0"
   },
   "pnpm": {
