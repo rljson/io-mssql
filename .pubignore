@@ -41,9 +41,9 @@ Thumbs.db
 .gg/pnpm_workspace_backup.yaml
 
 # dna-readme
-/doc/*/guides/
-/doc/*/templates/
+/doc/
 /scripts/
 
 # dna-gg
+/doc/*/guides/
 /CLAUDE.md
