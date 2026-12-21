@@ -44,7 +44,7 @@
     "cross-env": "^10.1.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
-    "eslint-plugin-jsdoc": "^65.8.6",
+    "eslint-plugin-jsdoc": "^65.9.1",
     "eslint-plugin-tsdoc": "^0.5.4",
     "globals": "^17.15.0",
     "jsdoc": "^4.0.5",
@@ -52,7 +52,7 @@
     "read-pkg": "^10.1.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4",
+    "vite": "^8.4.5",
     "vite-plugin-dts": "^5.1.2",
     "vitest": "^5.1.2"
   },
